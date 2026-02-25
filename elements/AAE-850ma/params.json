@@ -17,6 +17,14 @@
         }
     },
     "icon": "ion-android-checkbox-blank",
+    "fields": {
+        "AAP": {
+            "name": "map_header",
+            "caption": "map_header (optional)",
+            "editor_type": "text",
+            "optional": true
+        }
+    },
     "property_applications": {
         "Background": true,
         "Border": true,
@@ -75,6 +83,23 @@
                 "fn": "function(properties, context) {\n\treturn properties.base64;\n\n\n}"
             },
             "name": "base64",
+            "value": "text"
+        },
+        "AAN": {
+            "caption": "mapped_data",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\treturn properties.mapped_data;\n}"
+            },
+            "is_list": true,
+            "name": "mapped_data",
+            "value": "text"
+        },
+        "AAO": {
+            "caption": "mapped_base64",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\treturn properties.mapped_base64;\n}"
+            },
+            "name": "mapped_base64",
             "value": "text"
         }
     }

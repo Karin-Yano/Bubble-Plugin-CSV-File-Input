@@ -1,15 +1,24 @@
 function(instance, properties, context) {
     let input = instance.data.input;
-    let reader = instance.data.reader;
     let div = instance.data.div;
-    
-    let col1 = properties.col1;
-    let col2 = properties.col2;
-    let col3 = properties.col3;
-    
+
     input.change(function(e){
         e.preventDefault();
         let file = e.target.files[0];
+
+        // map_header: optional JSON string. When non-empty and valid, used as old header -> new header map.
+        let mapHeader = null;
+        if (properties.map_header && String(properties.map_header).trim()) {
+            try {
+                mapHeader = JSON.parse(properties.map_header);
+                if (typeof mapHeader !== 'object' || mapHeader === null || Array.isArray(mapHeader)) {
+                    mapHeader = null;
+                }
+            } catch (err) {
+                mapHeader = null;
+            }
+        }
+
         if(file){
             instance.publishState('filename', file.name );
             div.text(file.name);
@@ -39,7 +48,7 @@ function(instance, properties, context) {
                 complete: function(results){
                     instance.publishState('data', json);
                     
-                    let keyList = Object.keys(data[0]);
+                    let keyList = (data.length > 0 && data[0]) ? Object.keys(data[0]) : (results.meta && results.meta.fields ? results.meta.fields : []);
                     instance.publishState('headers', keyList);
                     
                     if( keyList.length > 0){
@@ -59,12 +68,34 @@ function(instance, properties, context) {
 
                         instance.publishState('row_data', JSON.stringify(row_data))
                     }
+
+                    // mapped_data / mapped_base64: only when map_header is set and valid
+                    if (mapHeader) {
+                        var newHeaderList = keyList.map(function(k) { return mapHeader[k] !== undefined ? mapHeader[k] : k; });
+                        var mappedData = data.map(function(row) {
+                            var newRow = {};
+                            keyList.forEach(function(k) {
+                                newRow[mapHeader[k] !== undefined ? mapHeader[k] : k] = row[k];
+                            });
+                            return newRow;
+                        });
+                        instance.publishState('mapped_data', mappedData.map(function(r) { return JSON.stringify(r); }));
+
+                        var csvStr = Papa.unparse(mappedData, { columns: newHeaderList });
+                        var base64Str = btoa(unescape(encodeURIComponent(csvStr)));
+                        instance.publishState('mapped_base64', 'data:text/csv;base64,' + base64Str);
+                    } else {
+                        instance.publishState('mapped_data', null);
+                        instance.publishState('mapped_base64', null);
+                    }
                 }
             });
         
         }else{
-            instance.publishState('filename', null)
-            instance.publishState('base64', null)
+            instance.publishState('filename', null);
+            instance.publishState('base64', null);
+            instance.publishState('mapped_data', null);
+            instance.publishState('mapped_base64', null);
         }
         
         instance.triggerEvent("change");
