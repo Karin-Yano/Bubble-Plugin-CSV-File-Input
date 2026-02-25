@@ -1,0 +1,16 @@
+{
+    "assets": {
+        "AAC": {
+            "name": "papaparse.min.js",
+            "url": "//meta-l.cdn.bubble.io/f1698341183666x912448155251912800/papaparse.min.js"
+        },
+        "AAD": {
+            "name": "encoding.min.js",
+            "url": "//meta-l.cdn.bubble.io/f1698341220857x838612375867722600/encoding.min.js"
+        }
+    },
+    "dependencies": {
+        "plugin_api_version": 4,
+        "use_jquery": true
+    }
+}

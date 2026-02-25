@@ -1,0 +1,10 @@
+{
+    "categories": {
+        "0": "data (things)"
+    },
+    "description": "1000件超のCSVデータをインポートするための要素\n内容は<input type=\"file\">\n\nFileInputCSV.filename = 設定したファイル名\nFileInputCSV.data = CSVをJSONにしたデータ（テキストの配列）\nFileInputCSV.char = CSVファイルの文字コード（２バイト文字を含まない場合UTF-8でもASCIIになる）\nFileInputCSV.headers = CSVのヘッダー名のリスト\nFileInputCSV.row_data = カラムごとのリストデータをJSONにして返却\nFileInputCSV.base64 = CSVファイルのBase64データ\n\n\n＊文字コード判別について利用しているライブラリ\nhttps://github.com/polygonplanet/encoding.js/blob/master/README_ja.md",
+    "image": "//meta-l.cdn.bubble.io/f1698386110988x225618156236275360/CSV.png",
+    "license": "open_source",
+    "name": "CSV File Input",
+    "plugin_instructions": "【使い方】\n\n1）FileInputCSV要素を配置する\n2）FileInputCSV.data にCSVをJSON変換したものが取得できる\n3）ToolBoxプラグインのServer Script等でJSONから値を取得し、データの登録/更新ワークフローを組む\n"
+}
